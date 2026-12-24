@@ -10,18 +10,11 @@ A bank customer types a message, and the model says which of 77 things they are 
 
 ## Flow
 
-```mermaid
-flowchart LR
-    D[Banking77 messages] --> S[Train and validation split]
-    S --> B["Baseline: TF-IDF + logistic regression"]
-    S --> F["MiniLM, full fine-tune"]
-    S --> L["MiniLM with LoRA"]
-    B --> T[Compare on the test set]
-    F --> T
-    L --> T
-    L --> O[Export to ONNX int8]
-    O --> A[FastAPI /predict]
-```
+![Architecture](docs/architecture.png)
+
+**[Watch the whiteboard explainer video](docs/explainer.mp4)** (narrated, under 2 minutes)
+
+Both are generated with Pillow by [`docs/make_diagrams.py`](docs/make_diagrams.py).
 
 ## Sample output
 

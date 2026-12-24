@@ -23,6 +23,19 @@ flowchart LR
     O --> A[FastAPI /predict]
 ```
 
+## Sample output
+
+Real `/predict` responses from the served int8 model:
+
+```text
+'my card has not arrived yet'                  -> card_arrival
+'I was charged twice for the same payment'     -> transaction_charged_twice
+'how do I change my PIN?'                      -> change_pin
+'what is the weather today'                    -> card_delivery_estimate
+```
+
+The last line is deliberately off-topic: the model has no "none of these" class, so it still picks a banking intent.
+
 ## Results
 
 Official test split (3,080 messages), one training run per model, seed 42.

@@ -4,6 +4,25 @@ Classifies a bank customer's message into one of 77 intents. A small transformer
 (`all-MiniLM-L6-v2`, 22.7M parameters) is fine-tuned on CPU, compared with a
 TF-IDF + logistic regression baseline, quantised to ONNX int8 and served with FastAPI.
 
+## In plain words
+
+A bank customer types a message, and the model says which of 77 things they are asking about. A small language model is trained for this and compared with a much simpler method, to see whether the extra work is worth it.
+
+## Flow
+
+```mermaid
+flowchart LR
+    D[Banking77 messages] --> S[Train and validation split]
+    S --> B["Baseline: TF-IDF + logistic regression"]
+    S --> F["MiniLM, full fine-tune"]
+    S --> L["MiniLM with LoRA"]
+    B --> T[Compare on the test set]
+    F --> T
+    L --> T
+    L --> O[Export to ONNX int8]
+    O --> A[FastAPI /predict]
+```
+
 ## Results
 
 Official test split (3,080 messages), one training run per model, seed 42.
